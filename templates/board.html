@@ -1,0 +1,35 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Boggle</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js" defer></script>
+<script src="{{ url_for('static', filename='app.js') }}" defer></script>
+
+  </head>
+  <body>
+    <h1>Boggle</h1>
+    <table>
+      {% for row in board %}
+      <tr>
+        {% for letter in row %}
+        <td>{{ letter }}</td>
+        {% endfor %}
+      </tr>
+      {% endfor %}
+    </table>
+
+    <h3>time: <span id="timer">60</span>s · score: <span id="score">0</span></h3>
+
+<form id="guess-form" autocomplete="off">
+  <input id="guess" name="guess" placeholder="enter a word" required />
+  <button id="submit-btn" type="submit">submit</button>
+</form>
+
+<div id="msg" role="status" aria-live="polite"></div>
+<ul id="words"></ul>
+<button id="end-btn" type="button">end game</button>
+
+    <div id="result"></div>
+  </body>
+</html>
